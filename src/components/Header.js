@@ -21,6 +21,7 @@ import { SelectionContext } from "../contexts/SelectionContext";
 import MaterialUISwitch from "../components/MaterialUISwitch";
 import { useNavigate, useLocation } from "react-router-dom";
 import SchoolIcon from "@mui/icons-material/School";
+import LibraryBooksRoundedIcon from "@mui/icons-material/LibraryBooksRounded";
 
 export default function Header() {
   const { mode, toggleColorMode } = useContext(ColorModeContext);
@@ -66,21 +67,23 @@ export default function Header() {
     <Box sx={{ textAlign: "center", width: 250 }}>
       <Box sx={{ display: "flex", flexDirection: "column", alignItems: "center", my: 3, gap: 1 }}>
         <Box
-          component="img"
-          src="/logo.jpeg"
-          alt="لوجو الموقع"
           onClick={() => handleNavClick("/")}
           sx={{
             height: 64,
             width: 64,
             borderRadius: "50%",
-            objectFit: "cover",
+            display: "grid",
+            placeItems: "center",
+            color: "primary.main",
+            bgcolor: "action.hover",
             cursor: "pointer",
             border: "2px solid",
             borderColor: "primary.main",
             boxShadow: "0 2px 8px rgba(0,0,0,0.15)"
           }}
-        />
+        >
+          <LibraryBooksRoundedIcon sx={{ fontSize: 36 }} />
+        </Box>
         <Typography variant="h6" sx={{ fontWeight: "bold", cursor: "pointer" }} onClick={() => handleNavClick("/")}>
           ملخصات ومحاضرات
         </Typography>
@@ -118,15 +121,15 @@ export default function Header() {
           }}>
             <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
               <Box
-                component="img"
-                src="/logo.jpeg"
-                alt="لوجو الموقع"
                 onClick={() => navigate("/")}
                 sx={{
                   height: { xs: 40, md: 48 },
                   width: { xs: 40, md: 48 },
                   borderRadius: "50%",
-                  objectFit: "cover",
+                  display: "grid",
+                  placeItems: "center",
+                  color: "primary.main",
+                  bgcolor: "action.hover",
                   cursor: "pointer",
                   border: "2px solid",
                   borderColor: "primary.main",
@@ -136,7 +139,9 @@ export default function Header() {
                     transform: "scale(1.05)"
                   }
                 }}
-              />
+              >
+                <LibraryBooksRoundedIcon sx={{ fontSize: { xs: 24, md: 30 } }} />
+              </Box>
               <Typography
                 variant="h5"
                 component="div"
