@@ -6,6 +6,7 @@ import UpdateOutlinedIcon from "@mui/icons-material/UpdateOutlined";
 import DevicesOutlinedIcon from "@mui/icons-material/DevicesOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
+import LibraryBooksRoundedIcon from "@mui/icons-material/LibraryBooksRounded";
 import { useNavigate } from "react-router-dom";
 
 
@@ -72,14 +73,14 @@ export default function Home() {
           <Container maxWidth="md">
             <Box sx={{ display: "flex", justifyContent: "center", mb: 3 }}>
               <Box
-                component="img"
-                src="/logo.jpeg"
-                alt="لوجو الموقع"
                 sx={{
                   height: { xs: 80, md: 100 },
                   width: { xs: 80, md: 100 },
                   borderRadius: "50%",
-                  objectFit: "cover",
+                  display: "grid",
+                  placeItems: "center",
+                  color: "primary.main",
+                  bgcolor: "action.hover",
                   border: "3px solid",
                   borderColor: "primary.main",
                   boxShadow: "0 4px 20px rgba(0,0,0,0.15)",
@@ -88,7 +89,9 @@ export default function Home() {
                     transform: "scale(1.08)"
                   }
                 }}
-              />
+              >
+                <LibraryBooksRoundedIcon sx={{ fontSize: { xs: 48, md: 60 } }} />
+              </Box>
             </Box>
             <Typography variant="h2" sx={{ fontWeight: 800, fontSize: { xs: "2.5rem", md: "4rem" }, mb: 3, lineHeight: 1.2 }}>
               جميع مذكراتك الجامعية في <Box component="span" sx={{ color: "primary.main" }}>مكان واحد</Box>
